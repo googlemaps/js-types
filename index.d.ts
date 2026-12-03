@@ -2804,7 +2804,11 @@ declare namespace google.maps {
     /**
      * The center latitude/longitude of the map.
      */
-    center: google.maps.LatLng | google.maps.LatLngLiteral | null;
+    get center(): google.maps.LatLng | null;
+    /**
+     * The center latitude/longitude of the map.
+     */
+    set center(value: google.maps.LatLng | google.maps.LatLngLiteral | null);
     /**
      * Whether the map should allow user control of the camera heading (rotation). This option is only in effect when the map is a vector map. If not set in code, then the cloud configuration for the map ID will be used (if available).
      * @defaultValue <code>false</code>
@@ -3136,11 +3140,11 @@ declare namespace google.maps {
 
     AltitudeMode: typeof google.maps.maps3d.AltitudeMode;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      */
     AutofitsCameraAnimation: typeof google.maps.maps3d.AutofitsCameraAnimation;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      */
     CirclePathElement: typeof google.maps.maps3d.CirclePathElement;
 
@@ -4835,7 +4839,7 @@ declare namespace google.maps {
 
     Route: typeof google.maps.routes.Route;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      */
     Route3DElement: typeof google.maps.routes.Route3DElement;
 
@@ -7527,7 +7531,7 @@ declare namespace google.maps.geometry.spherical {
    */
   export function interpolate(from: google.maps.LatLng | google.maps.LatLngLiteral, to: google.maps.LatLng | google.maps.LatLngLiteral, fraction: number): google.maps.LatLng;
   /**
-   * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+   * Available only in the v=beta channel: https://goo.gle/3oAthT3.
    * Returns the position which lies the given fraction of the way along the given path. If passing LatLngAltitude objects, altitude is currently ignored, but future versions may take altitude into account.
    */
   export function traversePath(path: (google.maps.LatLng | google.maps.LatLngLiteral | google.maps.LatLngAltitude | google.maps.LatLngAltitudeLiteral)[], fraction: number): google.maps.LatLngLiteral;
@@ -9215,7 +9219,7 @@ declare namespace google.maps.maps3d {
   }
   export type AltitudeModeString = `${google.maps.maps3d.AltitudeMode}`;
   /**
-   * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+   * Available only in the v=beta channel: https://goo.gle/3oAthT3.
    * Specifies how the camera should behave when it moves to a new position to center itself according to its opted-in child elements.
    *
    * Access by calling `const {AutofitsCameraAnimation} = await google.maps.importLibrary("maps3d");`. See https://developers.google.com/maps/documentation/javascript/libraries.
@@ -9270,7 +9274,7 @@ declare namespace google.maps.maps3d {
     tilt?: number | null;
   }
   /**
-   * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+   * Available only in the v=beta channel: https://goo.gle/3oAthT3.
    * A 3D circle overlay on a 3D map.
    * Access by calling `const {CirclePathElement} = await google.maps.importLibrary("maps3d");`. See https://developers.google.com/maps/documentation/javascript/libraries.
    */
@@ -9304,7 +9308,7 @@ declare namespace google.maps.maps3d {
   export interface CirclePathElementEventMap extends HTMLElementEventMap {
   }
   /**
-   * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+   * Available only in the v=beta channel: https://goo.gle/3oAthT3.
    * CirclePathElementOptions object used to define the properties that can be set on a CirclePathElement.
    */
   export interface CirclePathElementOptions {
@@ -9497,13 +9501,13 @@ declare namespace google.maps.maps3d {
      */
     constructor(options?: google.maps.maps3d.Map3DElementOptions);
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * The animation to use for automatic camera fitting.
      * @defaultValue <code>none</code>
      */
     get autofitsCameraAnimation(): google.maps.maps3d.AutofitsCameraAnimationString | null;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * The animation to use for automatic camera fitting.
      * @defaultValue <code>none</code>
      */
@@ -9760,7 +9764,7 @@ declare namespace google.maps.maps3d {
    */
   export interface Map3DElementOptions {
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * See {@link google.maps.maps3d.Map3DElement.autofitsCameraAnimation}.
      */
     autofitsCameraAnimation?: google.maps.maps3d.AutofitsCameraAnimationString | null;
@@ -9911,13 +9915,13 @@ declare namespace google.maps.maps3d {
      */
     set altitudeMode(value: google.maps.maps3d.AltitudeModeString | null | undefined);
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * If provided, the specified marker will be made visible within the map viewport, alongside any other elements that have opted in.
      * @defaultValue <code>false</code>
      */
     get autofitsCamera(): boolean;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * If provided, the specified marker will be made visible within the map viewport, alongside any other elements that have opted in.
      * @defaultValue <code>false</code>
      */
@@ -10010,7 +10014,7 @@ declare namespace google.maps.maps3d {
      */
     altitudeMode?: google.maps.maps3d.AltitudeModeString | null;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * See {@link google.maps.maps3d.Marker3DElement.autofitsCamera}.
      */
     autofitsCamera?: boolean | null;
@@ -10134,7 +10138,7 @@ declare namespace google.maps.maps3d {
      */
     set anchorTop(value: string | null | undefined);
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * If provided, the specified marker will be made visible within the map viewport, alongside any other elements that have opted in.
      * @defaultValue <code>false</code>
      */
@@ -10193,7 +10197,7 @@ declare namespace google.maps.maps3d {
      */
     anchorTop?: string | null;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * See {@link google.maps.maps3d.MarkerElement.autofitsCamera}.
      */
     autofitsCamera?: boolean | null;
@@ -10396,13 +10400,13 @@ declare namespace google.maps.maps3d {
      */
     set altitudeMode(value: google.maps.maps3d.AltitudeModeString | null | undefined);
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * If provided, the specified polygon will be made visible within the map viewport, alongside any other elements that have opted in.
      * @defaultValue <code>false</code>
      */
     get autofitsCamera(): boolean;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * If provided, the specified polygon will be made visible within the map viewport, alongside any other elements that have opted in.
      * @defaultValue <code>false</code>
      */
@@ -10511,7 +10515,7 @@ declare namespace google.maps.maps3d {
      */
     altitudeMode?: google.maps.maps3d.AltitudeModeString | null;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * See {@link google.maps.maps3d.Polygon3DElement.autofitsCamera}.
      */
     autofitsCamera?: boolean | null;
@@ -10607,13 +10611,13 @@ declare namespace google.maps.maps3d {
      */
     set altitudeMode(value: google.maps.maps3d.AltitudeModeString | null | undefined);
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * If provided, the specified polyline will be made visible within the map viewport, alongside any other elements that have opted in.
      * @defaultValue <code>false</code>
      */
     get autofitsCamera(): boolean;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * If provided, the specified polyline will be made visible within the map viewport, alongside any other elements that have opted in.
      * @defaultValue <code>false</code>
      */
@@ -10717,7 +10721,7 @@ declare namespace google.maps.maps3d {
      */
     altitudeMode?: google.maps.maps3d.AltitudeModeString | null;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * See {@link google.maps.maps3d.Polyline3DElement.autofitsCamera}.
      */
     autofitsCamera?: boolean | null;
@@ -10927,32 +10931,62 @@ declare namespace google.maps.marker {
      * A <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length-percentage">CSS length-percentage</a> value which is used to offset the anchor point of the marker from the top left corner of the marker. This is useful when using a visual which has an anchor point that is different than the typical bottom center point of the default marker.
      * @defaultValue &quot;-50%&quot;
      */
-    anchorLeft?: string | null;
+    get anchorLeft(): string | null;
+    /**
+     * A <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length-percentage">CSS length-percentage</a> value which is used to offset the anchor point of the marker from the top left corner of the marker. This is useful when using a visual which has an anchor point that is different than the typical bottom center point of the default marker.
+     * @defaultValue &quot;-50%&quot;
+     */
+    set anchorLeft(value: string | null | undefined);
     /**
      * A <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length-percentage">CSS length-percentage</a> value which is used to offset the anchor point of the marker from the top left corner of the marker. This is useful when using a visual which has an anchor point that is different than the typical bottom center point of the default marker.
      * @defaultValue &quot;-100%&quot;
      */
-    anchorTop?: string | null;
+    get anchorTop(): string | null;
+    /**
+     * A <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length-percentage">CSS length-percentage</a> value which is used to offset the anchor point of the marker from the top left corner of the marker. This is useful when using a visual which has an anchor point that is different than the typical bottom center point of the default marker.
+     * @defaultValue &quot;-100%&quot;
+     */
+    set anchorTop(value: string | null | undefined);
     /**
      * See {@link google.maps.marker.AdvancedMarkerElementOptions.collisionBehavior}.
      */
-    collisionBehavior?: google.maps.CollisionBehaviorString | null;
+    get collisionBehavior(): google.maps.CollisionBehaviorString;
+    /**
+     * See {@link google.maps.marker.AdvancedMarkerElementOptions.collisionBehavior}.
+     */
+    set collisionBehavior(value: google.maps.CollisionBehaviorString | null | undefined);
     /**
      * See {@link google.maps.marker.AdvancedMarkerElementOptions.gmpClickable}.
      */
-    gmpClickable?: boolean | null;
+    get gmpClickable(): boolean;
+    /**
+     * See {@link google.maps.marker.AdvancedMarkerElementOptions.gmpClickable}.
+     */
+    set gmpClickable(value: boolean | null | undefined);
     /**
      * See {@link google.maps.marker.AdvancedMarkerElementOptions.gmpDraggable}.
      */
-    gmpDraggable?: boolean | null;
+    get gmpDraggable(): boolean;
+    /**
+     * See {@link google.maps.marker.AdvancedMarkerElementOptions.gmpDraggable}.
+     */
+    set gmpDraggable(value: boolean | null | undefined);
     /**
      * See {@link google.maps.marker.AdvancedMarkerElementOptions.map}.
      */
-    map?: google.maps.Map | null;
+    get map(): google.maps.Map | null;
+    /**
+     * See {@link google.maps.marker.AdvancedMarkerElementOptions.map}.
+     */
+    set map(value: google.maps.Map | null | undefined);
     /**
      * See {@link google.maps.marker.AdvancedMarkerElementOptions.position}.
      */
-    position?: google.maps.LatLng | google.maps.LatLngLiteral | google.maps.LatLngAltitude | google.maps.LatLngAltitudeLiteral | null;
+    get position(): google.maps.LatLngAltitude | null;
+    /**
+     * See {@link google.maps.marker.AdvancedMarkerElementOptions.position}.
+     */
+    set position(value: google.maps.LatLng | google.maps.LatLngLiteral | google.maps.LatLngAltitude | google.maps.LatLngAltitudeLiteral | null | undefined);
     /**
      * See {@link google.maps.marker.AdvancedMarkerElementOptions.title}.
      */
@@ -10960,7 +10994,11 @@ declare namespace google.maps.marker {
     /**
      * See {@link google.maps.marker.AdvancedMarkerElementOptions.zIndex}.
      */
-    zIndex?: number | null;
+    get zIndex(): number | null;
+    /**
+     * See {@link google.maps.marker.AdvancedMarkerElementOptions.zIndex}.
+     */
+    set zIndex(value: number | null | undefined);
     /**
      * This field is read-only. The DOM Element backing the view.
      * @deprecated Use the AdvancedMarkerElement directly.
@@ -10970,7 +11008,12 @@ declare namespace google.maps.marker {
      * See {@link google.maps.marker.AdvancedMarkerElementOptions.content}.
      * @deprecated Use <a href="https://developer.mozilla.org/docs/Web/API/Element/children">.children</a> instead.
      */
-    content?: Node | null;
+    get content(): Node | null;
+    /**
+     * See {@link google.maps.marker.AdvancedMarkerElementOptions.content}.
+     * @deprecated Use <a href="https://developer.mozilla.org/docs/Web/API/Element/children">.children</a> instead.
+     */
+    set content(value: Node | null | undefined);
     /**
      * Adds the given listener function to the given event name in the Maps Eventing system.
      * @deprecated Use the standard DOM <code>addEventListener()</code> method instead.
@@ -11050,27 +11093,51 @@ declare namespace google.maps.marker {
     /**
      * The background color of the pin shape. See {@link google.maps.marker.PinElementOptions.background}.
      */
-    background?: string | null;
+    get background(): string;
+    /**
+     * The background color of the pin shape. See {@link google.maps.marker.PinElementOptions.background}.
+     */
+    set background(value: string | null | undefined);
     /**
      * The border color of the pin shape. See {@link google.maps.marker.PinElementOptions.borderColor}.
      */
-    borderColor?: string | null;
+    get borderColor(): string;
+    /**
+     * The border color of the pin shape. See {@link google.maps.marker.PinElementOptions.borderColor}.
+     */
+    set borderColor(value: string | null | undefined);
     /**
      * The color of the pin glyph. See {@link google.maps.marker.PinElementOptions.glyphColor}.
      */
-    glyphColor?: string | null;
+    get glyphColor(): string | null;
+    /**
+     * The color of the pin glyph. See {@link google.maps.marker.PinElementOptions.glyphColor}.
+     */
+    set glyphColor(value: string | null | undefined);
     /**
      * The source of the glyph image to be displayed in the pin. See {@link google.maps.marker.PinElementOptions.glyphSrc}.
      */
-    glyphSrc?: URL | string | null;
+    get glyphSrc(): URL | null;
+    /**
+     * The source of the glyph image to be displayed in the pin. See {@link google.maps.marker.PinElementOptions.glyphSrc}.
+     */
+    set glyphSrc(value: URL | string | null | undefined);
     /**
      * The text displayed in the pin. See {@link google.maps.marker.PinElementOptions.glyphText}.
      */
-    glyphText?: string | null;
+    get glyphText(): string | null;
+    /**
+     * The text displayed in the pin. See {@link google.maps.marker.PinElementOptions.glyphText}.
+     */
+    set glyphText(value: string | null | undefined);
     /**
      * See {@link google.maps.marker.PinElementOptions.scale}.
      */
-    scale?: number | null;
+    get scale(): number;
+    /**
+     * See {@link google.maps.marker.PinElementOptions.scale}.
+     */
+    set scale(value: number | null | undefined);
     /**
      * This field is read-only. The DOM Element backing the view.
      * @deprecated Use the PinElement directly.
@@ -11080,7 +11147,12 @@ declare namespace google.maps.marker {
      * See {@link google.maps.marker.PinElementOptions.glyph}.
      * @deprecated Use {@link google.maps.marker.PinElementOptions.glyphText} or {@link google.maps.marker.PinElementOptions.glyphSrc} instead.
      */
-    glyph?: string | Element | URL | null;
+    get glyph(): string | Element | URL | null;
+    /**
+     * See {@link google.maps.marker.PinElementOptions.glyph}.
+     * @deprecated Use {@link google.maps.marker.PinElementOptions.glyphText} or {@link google.maps.marker.PinElementOptions.glyphSrc} instead.
+     */
+    set glyph(value: string | Element | URL | null | undefined);
   }
   /**
    * Options for creating a {@link google.maps.marker.PinElement}.
@@ -16471,7 +16543,7 @@ declare namespace google.maps.routes {
     units?: google.maps.UnitSystem;
   }
   /**
-   * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+   * Available only in the v=beta channel: https://goo.gle/3oAthT3.
    * Options for creating waypoint markers.
    */
   export interface CreateWaypointMarkersOptions<T = google.maps.maps3d.MarkerElement | google.maps.maps3d.Marker3DElement | google.maps.maps3d.MarkerInteractiveElement | google.maps.maps3d.Marker3DInteractiveElement> {
@@ -16797,7 +16869,7 @@ declare namespace google.maps.routes {
      */
     static computeRoutes(request: google.maps.routes.ComputeRoutesRequest): Promise<{routes: (google.maps.routes.Route[] | undefined), fallbackInfo: (google.maps.routes.FallbackInfo | null), geocodingResults: (google.maps.routes.GeocodingResults | null)}>;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * Creates 3D polylines for the route based on the data available for the route.
      */
     create3DPolylines(options?: google.maps.routes.RoutePolyline3DOptions): Promise<google.maps.maps3d.Polyline3DElement[]>;
@@ -16806,7 +16878,7 @@ declare namespace google.maps.routes {
      */
     createPolylines(options?: google.maps.routes.RoutePolylineOptions): google.maps.Polyline[];
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * Creates a popover for the route based on the data available for the route, configured in a way suitable for annotating a route on a map. Currently uses {@link google.maps.routes.Route.localizedValues}, {@link google.maps.routes.Route.path}, and {@link google.maps.routes.Route.legs}, if available.
      */
     createPopover(): Promise<google.maps.maps3d.PopoverElement>;
@@ -16815,7 +16887,7 @@ declare namespace google.maps.routes {
      */
     createWaypointAdvancedMarkers(options?: google.maps.marker.AdvancedMarkerElementOptions | ((arg0: google.maps.marker.AdvancedMarkerElementOptions, arg1: google.maps.routes.WaypointMarkerDetails) => google.maps.marker.AdvancedMarkerElementOptions)): Promise<google.maps.marker.AdvancedMarkerElement[]>;
     /**
-     * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+     * Available only in the v=beta channel: https://goo.gle/3oAthT3.
      * Creates markers for the route&#39;s origin and destination. Markers have default styling applied unless a customOverride function is specified. Intermediate waypoints are not currently supported. <br><br> Created markers have their {@link google.maps.CollisionBehavior} set to {@link google.maps.CollisionBehavior.REQUIRED_AND_HIDES_OPTIONAL} by default. Created markers have a localized <code>title</code> (&quot;Origin&quot; or &quot;Destination&quot;) by default, which can be overridden in <code>forEach</code>. For <code>Marker3DElement</code> and <code>Marker3DInteractiveElement</code> markers, <code>sizePreserved</code> is set to <code>true</code> by default, which can also be overridden in <code>forEach</code>.
      */
     createWaypointMarkers<T extends google.maps.maps3d.MarkerElement | google.maps.maps3d.Marker3DElement | google.maps.maps3d.MarkerInteractiveElement | google.maps.maps3d.Marker3DInteractiveElement>(options?: google.maps.routes.CreateWaypointMarkersOptions<T>): Promise<T[]>;
@@ -16825,7 +16897,7 @@ declare namespace google.maps.routes {
     toJSON(key?: string): unknown;
   }
   /**
-   * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+   * Available only in the v=beta channel: https://goo.gle/3oAthT3.
    * A web component for 3D route rendering. Currently support origin and destination parameters to render a polyline in 3D space in a 3D map.
    * Access by calling `const {Route3DElement} = await google.maps.importLibrary("routes");`. See https://developers.google.com/maps/documentation/javascript/libraries.
    */
@@ -17390,7 +17462,7 @@ declare namespace google.maps.routes {
     vehicleInfo?: google.maps.routes.VehicleInfo | null;
   }
   /**
-   * Available only in the v=alpha channel: https://goo.gle/js-alpha-channel.
+   * Available only in the v=beta channel: https://goo.gle/3oAthT3.
    * Options for creating route 3D polylines.
    */
   export interface RoutePolyline3DOptions {
